@@ -1,0 +1,24 @@
+################################################################################
+# Automatically-generated file. Do not edit!
+################################################################################
+
+# Add inputs and outputs from these tool invocations to the build variables 
+C_SRCS += \
+../include/f28069_modules/hal/boards/hvkit_rev1p1/f28x/f2805x/src/hal.c 
+
+OBJS += \
+./include/f28069_modules/hal/boards/hvkit_rev1p1/f28x/f2805x/src/hal.obj 
+
+C_DEPS += \
+./include/f28069_modules/hal/boards/hvkit_rev1p1/f28x/f2805x/src/hal.pp 
+
+C_DEPS__QUOTED += \
+"include\f28069_modules\hal\boards\hvkit_rev1p1\f28x\f2805x\src\hal.pp" 
+
+OBJS__QUOTED += \
+"include\f28069_modules\hal\boards\hvkit_rev1p1\f28x\f2805x\src\hal.obj" 
+
+C_SRCS__QUOTED += \
+"../include/f28069_modules/hal/boards/hvkit_rev1p1/f28x/f2805x/src/hal.c" 
+
+

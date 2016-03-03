@@ -1,0 +1,1 @@
+"../2806xRevB_FastSpinROMSymbols.lib" "../IQmath.lib" "./CodeStartBranch.obj" "./adc.obj" "./clk.obj" "./cpu.obj" "./drv8301.obj" "./flash.obj" "./gpio.obj" "./hal.obj" "./main.obj" "./offset.obj" "./osc.obj" "./pid.obj" "./pie.obj" "./pll.obj" "./pwm.obj" "./pwr.obj" "./spi.obj" "./timer.obj" "./usDelay.obj" "./user.obj" "./wdog.obj" "../F28069F_ram_lnk.cmd" -l"libc.a" 
