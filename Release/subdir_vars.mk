@@ -8,7 +8,8 @@ CMD_SRCS += \
 
 LIB_SRCS += \
 ../2806xRevB_FastSpinROMSymbols.lib \
-../IQmath.lib 
+../IQmath.lib \
+../IQmath_fpu32.lib 
 
 ASM_SRCS += \
 ../CodeStartBranch.asm \
@@ -16,12 +17,16 @@ ASM_SRCS += \
 
 C_SRCS += \
 ../adc.c \
+../clarke.c \
 ../clk.c \
 ../cpu.c \
+../ctrl.c \
 ../drv8301.c \
+../filter_fo.c \
 ../flash.c \
 ../gpio.c \
 ../hal.c \
+../ipark.c \
 ../main.c \
 ../offset.c \
 ../osc.c \
@@ -32,18 +37,23 @@ C_SRCS += \
 ../pwr.c \
 ../spi.c \
 ../timer.c \
+../traj.c \
 ../user.c \
 ../wdog.c 
 
 OBJS += \
 ./CodeStartBranch.obj \
 ./adc.obj \
+./clarke.obj \
 ./clk.obj \
 ./cpu.obj \
+./ctrl.obj \
 ./drv8301.obj \
+./filter_fo.obj \
 ./flash.obj \
 ./gpio.obj \
 ./hal.obj \
+./ipark.obj \
 ./main.obj \
 ./offset.obj \
 ./osc.obj \
@@ -54,6 +64,7 @@ OBJS += \
 ./pwr.obj \
 ./spi.obj \
 ./timer.obj \
+./traj.obj \
 ./usDelay.obj \
 ./user.obj \
 ./wdog.obj 
@@ -64,12 +75,16 @@ ASM_DEPS += \
 
 C_DEPS += \
 ./adc.pp \
+./clarke.pp \
 ./clk.pp \
 ./cpu.pp \
+./ctrl.pp \
 ./drv8301.pp \
+./filter_fo.pp \
 ./flash.pp \
 ./gpio.pp \
 ./hal.pp \
+./ipark.pp \
 ./main.pp \
 ./offset.pp \
 ./osc.pp \
@@ -80,17 +95,22 @@ C_DEPS += \
 ./pwr.pp \
 ./spi.pp \
 ./timer.pp \
+./traj.pp \
 ./user.pp \
 ./wdog.pp 
 
 C_DEPS__QUOTED += \
 "adc.pp" \
+"clarke.pp" \
 "clk.pp" \
 "cpu.pp" \
+"ctrl.pp" \
 "drv8301.pp" \
+"filter_fo.pp" \
 "flash.pp" \
 "gpio.pp" \
 "hal.pp" \
+"ipark.pp" \
 "main.pp" \
 "offset.pp" \
 "osc.pp" \
@@ -101,18 +121,23 @@ C_DEPS__QUOTED += \
 "pwr.pp" \
 "spi.pp" \
 "timer.pp" \
+"traj.pp" \
 "user.pp" \
 "wdog.pp" 
 
 OBJS__QUOTED += \
 "CodeStartBranch.obj" \
 "adc.obj" \
+"clarke.obj" \
 "clk.obj" \
 "cpu.obj" \
+"ctrl.obj" \
 "drv8301.obj" \
+"filter_fo.obj" \
 "flash.obj" \
 "gpio.obj" \
 "hal.obj" \
+"ipark.obj" \
 "main.obj" \
 "offset.obj" \
 "osc.obj" \
@@ -123,6 +148,7 @@ OBJS__QUOTED += \
 "pwr.obj" \
 "spi.obj" \
 "timer.obj" \
+"traj.obj" \
 "usDelay.obj" \
 "user.obj" \
 "wdog.obj" 
@@ -137,12 +163,16 @@ ASM_SRCS__QUOTED += \
 
 C_SRCS__QUOTED += \
 "../adc.c" \
+"../clarke.c" \
 "../clk.c" \
 "../cpu.c" \
+"../ctrl.c" \
 "../drv8301.c" \
+"../filter_fo.c" \
 "../flash.c" \
 "../gpio.c" \
 "../hal.c" \
+"../ipark.c" \
 "../main.c" \
 "../offset.c" \
 "../osc.c" \
@@ -153,6 +183,7 @@ C_SRCS__QUOTED += \
 "../pwr.c" \
 "../spi.c" \
 "../timer.c" \
+"../traj.c" \
 "../user.c" \
 "../wdog.c" 
 

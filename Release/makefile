@@ -14,12 +14,16 @@ ORDERED_OBJS += \
 "../IQmath.lib" \
 "./CodeStartBranch.obj" \
 "./adc.obj" \
+"./clarke.obj" \
 "./clk.obj" \
 "./cpu.obj" \
+"./ctrl.obj" \
 "./drv8301.obj" \
+"./filter_fo.obj" \
 "./flash.obj" \
 "./gpio.obj" \
 "./hal.obj" \
+"./ipark.obj" \
 "./main.obj" \
 "./offset.obj" \
 "./osc.obj" \
@@ -30,10 +34,12 @@ ORDERED_OBJS += \
 "./pwr.obj" \
 "./spi.obj" \
 "./timer.obj" \
+"./traj.obj" \
 "./usDelay.obj" \
 "./user.obj" \
 "./wdog.obj" \
 "../F28069F_ram_lnk.cmd" \
+"../IQmath_fpu32.lib" \
 $(GEN_CMDS__FLAG) \
 -l"libc.a" \
 
@@ -158,7 +164,7 @@ all: motorcontroller.out
 motorcontroller.out: $(OBJS) $(CMD_SRCS) $(LIB_SRCS) $(GEN_CMDS)
 	@echo 'Building target: $@'
 	@echo 'Invoking: C2000 Linker'
-	"C:/ti/ccsv6/tools/compiler/ti-cgt-c2000_6.4.9/bin/cl2000" -v28 -mt -ml --cla_support=cla0 --float_support=softlib -O2 --advice:performance=all -g --define=FAST_ROM_V1p6 --diag_warning=225 --display_error_number -z -m"motorcontroller.map" --stack_size=0x3B0 --warn_sections -i"C:/ti/ccsv6/tools/compiler/ti-cgt-c2000_6.4.9/lib" -i"C:/ti/ccsv6/tools/compiler/ti-cgt-c2000_6.4.9/include" --reread_libs --priority --disable_auto_rts --diag_suppress=16002 --xml_link_info="motorcontroller_linkInfo.xml" --rom_model -o "motorcontroller.out" $(ORDERED_OBJS)
+	"C:/ti/ccsv6/tools/compiler/ti-cgt-c2000_6.4.9/bin/cl2000" -v28 -mt -ml --cla_support=cla0 --float_support=softlib -O2 --opt_for_speed=3 --fp_mode=relaxed --advice:performance=all -g --define=FAST_ROM_V1p6 --diag_warning=225 --display_error_number -z -m"motorcontroller.map" --stack_size=0x3B0 --warn_sections -i"C:/ti/ccsv6/tools/compiler/ti-cgt-c2000_6.4.9/lib" -i"C:/ti/ccsv6/tools/compiler/ti-cgt-c2000_6.4.9/include" --reread_libs --priority --disable_auto_rts --diag_suppress=16002 --xml_link_info="motorcontroller_linkInfo.xml" --rom_model -o "motorcontroller.out" $(ORDERED_OBJS)
 	@echo 'Finished building target: $@'
 	@echo ' '
 
@@ -171,8 +177,8 @@ motorcontroller.hex: $(EXE_OUTPUTS)
 # Other Targets
 clean:
 	-$(RM) $(EXE_OUTPUTS__QUOTED)$(BIN_OUTPUTS__QUOTED)
-	-$(RM) "adc.pp" "clk.pp" "cpu.pp" "drv8301.pp" "flash.pp" "gpio.pp" "hal.pp" "main.pp" "offset.pp" "osc.pp" "pid.pp" "pie.pp" "pll.pp" "pwm.pp" "pwr.pp" "spi.pp" "timer.pp" "user.pp" "wdog.pp" 
-	-$(RM) "CodeStartBranch.obj" "adc.obj" "clk.obj" "cpu.obj" "drv8301.obj" "flash.obj" "gpio.obj" "hal.obj" "main.obj" "offset.obj" "osc.obj" "pid.obj" "pie.obj" "pll.obj" "pwm.obj" "pwr.obj" "spi.obj" "timer.obj" "usDelay.obj" "user.obj" "wdog.obj" 
+	-$(RM) "adc.pp" "clarke.pp" "clk.pp" "cpu.pp" "ctrl.pp" "drv8301.pp" "filter_fo.pp" "flash.pp" "gpio.pp" "hal.pp" "ipark.pp" "main.pp" "offset.pp" "osc.pp" "pid.pp" "pie.pp" "pll.pp" "pwm.pp" "pwr.pp" "spi.pp" "timer.pp" "traj.pp" "user.pp" "wdog.pp" 
+	-$(RM) "CodeStartBranch.obj" "adc.obj" "clarke.obj" "clk.obj" "cpu.obj" "ctrl.obj" "drv8301.obj" "filter_fo.obj" "flash.obj" "gpio.obj" "hal.obj" "ipark.obj" "main.obj" "offset.obj" "osc.obj" "pid.obj" "pie.obj" "pll.obj" "pwm.obj" "pwr.obj" "spi.obj" "timer.obj" "traj.obj" "usDelay.obj" "user.obj" "wdog.obj" 
 	-$(RM) "CodeStartBranch.pp" "usDelay.pp" 
 	-@echo 'Finished clean'
 	-@echo ' '
