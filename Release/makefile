@@ -2,9 +2,7 @@
 # Automatically-generated file. Do not edit!
 ################################################################################
 
-SHELL = cmd.exe
-
-CG_TOOL_ROOT := C:/ti/ccsv6/tools/compiler/ti-cgt-c2000_6.4.9
+CG_TOOL_ROOT := /home/matt/ti/ccsv6/tools/compiler/ti-cgt-c2000_6.4.6
 
 GEN_OPTS__FLAG := 
 GEN_CMDS__FLAG := 
@@ -45,8 +43,8 @@ $(GEN_CMDS__FLAG) \
 
 -include ../makefile.init
 
-RM := DEL /F
-RMDIR := RMDIR /S/Q
+RM := rm -rf
+RMDIR := rm -rf
 
 # All of the sources participating in the build are defined here
 -include sources.mk
@@ -164,13 +162,13 @@ all: motorcontroller.out
 motorcontroller.out: $(OBJS) $(CMD_SRCS) $(LIB_SRCS) $(GEN_CMDS)
 	@echo 'Building target: $@'
 	@echo 'Invoking: C2000 Linker'
-	"C:/ti/ccsv6/tools/compiler/ti-cgt-c2000_6.4.9/bin/cl2000" -v28 -mt -ml --cla_support=cla0 --float_support=softlib -O2 --opt_for_speed=3 --fp_mode=relaxed --advice:performance=all -g --define=FAST_ROM_V1p6 --diag_warning=225 --display_error_number -z -m"motorcontroller.map" --stack_size=0x3B0 --warn_sections -i"C:/ti/ccsv6/tools/compiler/ti-cgt-c2000_6.4.9/lib" -i"C:/ti/ccsv6/tools/compiler/ti-cgt-c2000_6.4.9/include" --reread_libs --priority --disable_auto_rts --diag_suppress=16002 --xml_link_info="motorcontroller_linkInfo.xml" --rom_model -o "motorcontroller.out" $(ORDERED_OBJS)
+	"/home/matt/ti/ccsv6/tools/compiler/ti-cgt-c2000_6.4.6/bin/cl2000" -v28 -ml -mt --cla_support=cla0 --float_support=softlib -O2 --opt_for_speed=3 --fp_mode=relaxed --advice:performance=all -g --define=FAST_ROM_V1p6 --diag_warning=225 --display_error_number -z -m"motorcontroller.map" --stack_size=0x3B0 --warn_sections -i"/home/matt/ti/ccsv6/tools/compiler/ti-cgt-c2000_6.4.6/lib" -i"/home/matt/ti/ccsv6/tools/compiler/ti-cgt-c2000_6.4.6/include" --reread_libs --priority --disable_auto_rts --diag_suppress=16002 --xml_link_info="motorcontroller_linkInfo.xml" --rom_model -o "motorcontroller.out" $(ORDERED_OBJS)
 	@echo 'Finished building target: $@'
 	@echo ' '
 
 motorcontroller.hex: $(EXE_OUTPUTS)
 	@echo 'Invoking: C2000 Hex Utility'
-	"C:/ti/ccsv6/tools/compiler/ti-cgt-c2000_6.4.9/bin/hex2000"  -o "motorcontroller.hex" $(EXE_OUTPUTS__QUOTED)
+	"/home/matt/ti/ccsv6/tools/compiler/ti-cgt-c2000_6.4.6/bin/hex2000"  -o "motorcontroller.hex" $(EXE_OUTPUTS__QUOTED)
 	@echo 'Finished building: $@'
 	@echo ' '
 

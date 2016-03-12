@@ -1,7 +1,7 @@
 ******************************************************************************
-             TMS320C2000 Linker PC v6.4.9                      
+             TMS320C2000 Linker Unix v6.4.6                    
 ******************************************************************************
->> Linked Thu Mar 03 18:48:03 2016
+>> Linked Fri Mar  4 10:02:59 2016
 
 OUTPUT FILE NAME:   <motorcontroller.out>
 ENTRY POINT SYMBOL: "_c_int00"  address: 0000abe7
@@ -96,23 +96,23 @@ ramfuncs   0    000000ef    00000036
                   0000aef5    0000000b     --HOLE--
                   0000af00    000000a8     hal.obj (.ebss)
 
+.econst    0    0000b04e    00000028     
+                  0000b04e    0000001c     ctrl.obj (.econst)
+                  0000b06a    00000008     user.obj (.econst)
+                  0000b072    00000004     hal.obj (.econst)
+
+.stack     1    00000400    000003b0     UNINITIALIZED
+                  00000400    000003b0     --HOLE--
+
 IQmath     0    0000afa8    000000a6     
                   0000afa8    00000042     IQmath.lib : IQ24sqrt.obj (IQmath)
                   0000afea    00000029                : IQ24sinPU.obj (IQmath)
                   0000b013    00000027                : IQ24cosPU.obj (IQmath)
                   0000b03a    00000014                : IQ30toF.obj (IQmath)
 
-.econst    0    0000b04e    00000028     
-                  0000b04e    0000001c     ctrl.obj (.econst)
-                  0000b06a    00000008     user.obj (.econst)
-                  0000b072    00000004     hal.obj (.econst)
-
 IQmathTables 
 *          0    003fdc30    00000b50     NOLOAD SECTION
                   003fdc30    00000b50     IQmath.lib : IQmathTables.obj (IQmathTables)
-
-.stack     1    00000400    000003b0     UNINITIALIZED
-                  00000400    000003b0     --HOLE--
 
 
 GLOBAL DATA SYMBOLS: SORTED BY DATA PAGE
